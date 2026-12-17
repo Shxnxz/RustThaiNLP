@@ -1,0 +1,69 @@
+From e6ccca203926e3d49d5ce92b2d9f793fa67415cc Mon Sep 17 00:00:00 2001
+From: Shxnxz <138223066+Shxnxz@users.noreply.github.com>
+Date: Thu, 17 Dec 2026 12:38:52 +0700
+Subject: [PATCH] =?UTF-8?q?Fix=20IndexError=20in=20etcc=20on=20text=20endi?=
+ =?UTF-8?q?ng=20with=20=E0=B9=86?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+- _cut_subword: after merging the last token into the one before it,
+  the index stepped past the shortened list and the loop, which only
+  stopped on equality, read past the end; stop on i >= len instead
+- Raised on 44 of 26,737 wisesight-sentiment posts, such as "Noๆ" and
+  "จริงๆๆ"; output on all other posts is unchanged
+- Add regression tests
+---
+ CHANGELOG.md                | 2 ++
+ pythainlp/tokenize/etcc.py  | 5 ++---
+ tests/core/test_tokenize.py | 5 +++++
+ 3 files changed, 9 insertions(+), 3 deletions(-)
+
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index fb914332..e6f46071 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -21,6 +21,8 @@ and this project adheres to
+ 
+ ### Fixed
+ 
++- `subword_tokenize()`: with `etcc`, some text that ends with "ๆ", such as
++  "Noๆ" or "นๆๆ", no longer raises `IndexError`
+ - `sent_tokenize()`: with `whitespace` or `whitespace+newline`, a word list
+   that ends with a separator no longer gets an empty last sentence ([#1617])
+ - `thaiword_to_time()`: an hour above 23 or a minute above 59 raises
+diff --git a/pythainlp/tokenize/etcc.py b/pythainlp/tokenize/etcc.py
+index 77ff4c31..a2db4054 100644
+--- a/pythainlp/tokenize/etcc.py
++++ b/pythainlp/tokenize/etcc.py
+@@ -42,9 +42,8 @@ _RE_ENDING_CHAR: re.Pattern[str] = re.compile(_PAT_ENDING_CHAR)
+ def _cut_subword(tokens: list[str]) -> list[str]:
+     len_tokens = len(tokens)
+     i = 0
+-    while True:
+-        if i == len_tokens:
+-            break
++    # After a merge, i can step past the shortened list, so stop on >=.
++    while i < len_tokens:
+         if _RE_ENDING_CHAR.search(tokens[i]) and i > 0 and len(tokens[i]) == 1:
+             tokens[i - 1] += tokens[i]
+             del tokens[i]
+diff --git a/tests/core/test_tokenize.py b/tests/core/test_tokenize.py
+index 06763fbc..2ea78652 100644
+--- a/tests/core/test_tokenize.py
++++ b/tests/core/test_tokenize.py
+@@ -420,6 +420,11 @@ class TokenizeTestCase(unittest.TestCase):
+         self.assertEqual(
+             etcc._cut_subword(["ๆ", "ก", "า", "ข"]), ["ๆ", "กา", "ข"]
+         )
++        # A merge at the last token used to step past the end of the list
++        # and raise IndexError.
++        self.assertEqual(etcc._cut_subword(["นๆ", "ๆ"]), ["นๆๆ"])
++        self.assertEqual(etcc.segment("นๆๆ"), ["นๆๆ"])
++        self.assertEqual(subword_tokenize("นๆๆ", engine="etcc"), ["นๆๆ"])
+         self.assertIsNotNone(
+             etcc.segment(
+                 "หมูแมวเหล่านี้ด้วยเหตุผลเชื่อมโยงทางกรรมพันธุ์"
+-- 
+2.53.0.windows.1
+

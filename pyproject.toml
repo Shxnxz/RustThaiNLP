@@ -1,0 +1,22 @@
+[build-system]
+requires = ["maturin>=1.16,<2"]
+build-backend = "maturin"
+
+[project]
+name = "rustthainlp"
+version = "0.1.0"
+description = "Rust ports of PyThaiNLP hot loops, output-identical to PyThaiNLP"
+requires-python = ">=3.9"
+license = "Apache-2.0"
+
+[project.optional-dependencies]
+harness = ["pythainlp==5.4.1", "python-crfsuite", "pytest"]
+
+[tool.maturin]
+manifest-path = "crates/rustthainlp/Cargo.toml"
+module-name = "rustthainlp._rustthainlp"
+python-source = "python"
+features = ["pyo3/extension-module"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,13 @@
+[package]
+name = "rustthainlp"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+description = "Rust ports of PyThaiNLP hot loops, output-identical to PyThaiNLP"
+
+[lib]
+name = "_rustthainlp"
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+pyo3 = { version = "0.30", features = ["abi3-py39"] }

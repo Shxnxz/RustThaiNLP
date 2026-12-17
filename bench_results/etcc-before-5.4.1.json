@@ -1,0 +1,44 @@
+{
+  "task": "etcc",
+  "impl": "pythainlp",
+  "pythainlp": "5.4.1",
+  "pythainlp_path": "C:\\RustThaiNLP\\.venv\\Lib\\site-packages\\pythainlp",
+  "python": "3.12.5",
+  "machine": "AMD64 Family 26 Model 36 Stepping 0, AuthenticAMD",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "n": 26737,
+  "total_s": 88.5667088,
+  "mean_ms": 3.3123435389161084,
+  "median_ms": 0.2168,
+  "p90_ms": 5.2845,
+  "p99_ms": 59.1872,
+  "max_ms": 615.3047,
+  "slowest": [
+    {
+      "index": 21379,
+      "ms": 615.3047,
+      "chars": 1878
+    },
+    {
+      "index": 21376,
+      "ms": 487.5693,
+      "chars": 1819
+    },
+    {
+      "index": 21378,
+      "ms": 486.8858,
+      "chars": 1841
+    },
+    {
+      "index": 21383,
+      "ms": 486.3524,
+      "chars": 1997
+    },
+    {
+      "index": 6822,
+      "ms": 470.5307,
+      "chars": 1978
+    }
+  ],
+  "when": "2026-12-17T05:37:08+00:00"
+}

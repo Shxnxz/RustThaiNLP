@@ -1,0 +1,44 @@
+{
+  "task": "longest",
+  "impl": "pythainlp",
+  "pythainlp": "5.4.1",
+  "pythainlp_path": "C:\\RustThaiNLP\\vendor\\pythainlp\\pythainlp",
+  "python": "3.12.5",
+  "machine": "AMD64 Family 26 Model 36 Stepping 0, AuthenticAMD",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "n": 26737,
+  "total_s": 1.5731987,
+  "mean_ms": 0.05870757377417062,
+  "median_ms": 0.0258,
+  "p90_ms": 0.1399,
+  "p99_ms": 0.4813,
+  "max_ms": 1.4779,
+  "slowest": [
+    {
+      "index": 21382,
+      "ms": 1.4779,
+      "chars": 1989
+    },
+    {
+      "index": 21383,
+      "ms": 1.4694,
+      "chars": 1997
+    },
+    {
+      "index": 6822,
+      "ms": 1.4483,
+      "chars": 1978
+    },
+    {
+      "index": 21379,
+      "ms": 1.4415,
+      "chars": 1878
+    },
+    {
+      "index": 21375,
+      "ms": 1.3999,
+      "chars": 1822
+    }
+  ],
+  "when": "2026-12-17T05:43:45+00:00"
+}

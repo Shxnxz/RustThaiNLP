@@ -1,0 +1,17 @@
+# Python
+.venv*/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+
+# Rust / maturin
+target/
+*.pyd
+*.so
+
+# Corpus is downloaded and checksummed by harness/corpus.py
+data/
+
+# Upstream checkouts used to prepare PRs
+vendor/
